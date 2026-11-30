@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — 200 pre-token protocols, ranked</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <h1>Token Launch Radar</h1>
+  <p class="sub">200 protocols that record no token yet, ranked by what a token would be worth if the
+  protocol's record stayed as it is. Data: DefiLlama snapshot, 2026-11-14. A protocol is listed as
+  pre-token because its record carries no token — never as proof it has none.</p>
+  <p class="stats" id="stats"></p>
+</header>
+
+<main>
+  <section id="board-view">
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search">
+      <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+      <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+      <label class="chk"><input id="only-watch" type="checkbox"> Watchlist only (40)</label>
+      <label class="chk"><input id="only-pre" type="checkbox" checked> Pre-token only</label>
+    </div>
+    <p class="hint">Click a column header to sort. Click a protocol name for its detail view and farm plan.</p>
+    <table id="board">
+      <thead><tr>
+        <th data-k="rank">#</th><th data-k="name">Protocol</th><th data-k="category">Category</th>
+        <th data-k="chains">Chains</th><th data-k="tvl">TVL</th><th data-k="chg">7d %</th>
+        <th data-k="age">Age</th><th data-k="implied">Implied value</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="count" id="count"></p>
+  </section>
+
+  <section id="detail-view" hidden>
+    <p><a href="#/" id="back">← Back to the board</a></p>
+    <div id="detail"></div>
+  </section>
+
+  <section class="model">
+    <h2>How the value is scored</h2>
+    <p>Every number below comes from the snapshot itself — no list of names is hardcoded.</p>
+    <pre>implied_value = TVL × 0.60 × growth × maturity × breadth
+  growth   = 1 + clamp(change_7d, -40, +80) / 100
+  maturity = 0.85 + 0.05 × min(age_years, 3)
+  breadth  = 1 + 0.015 × min(chains − 1, 6), capped at 6 extra chains
+  age_years from listed_at to the snapshot date (1 year when unlisted)</pre>
+    <p>The 0.60 base multiple values a future token at sixty cents per dollar already locked in the
+    protocol — below 1.0× because a launch is not guaranteed. The board sorts by
+    <code>scoreProtocol</code> in app.js, which computes exactly this from each row's raw
+    <code>tvl</code>, <code>change_7d</code> and <code>listed_at</code>.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Token Launch Radar · snapshot 2026-11-14 · built for the make.fun bounty token-radar-01 ·
+  values are this entry's own claim, never make.fun's.</p>
+</footer>
+<script src="z-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
